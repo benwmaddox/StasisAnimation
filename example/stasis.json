@@ -1,0 +1,8 @@
+{
+  "manifest_version": 1,
+  "name": "motion_demo",
+  "entry": "main.stasis",
+  "tests": "tests",
+  "output": "build",
+  "stdlib": "toolchain"
+}

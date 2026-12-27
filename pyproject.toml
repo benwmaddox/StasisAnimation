@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stasis-animation"
+version = "0.1.0"
+description = "Build local skeletal clips for Stasis Rig3D"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/benwmaddox/StasisAnimation"
+
+[project.optional-dependencies]
+fbx = ["ufbx==0.0.13"]
+
+[project.scripts]
+stasis-animation = "stasis_animation.__main__:main"
+
+[tool.setuptools]
+packages = ["stasis_animation"]
+
+[tool.setuptools.package-data]
+stasis_animation = ["*.stasis"]

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.fbx -text
+tests/fixtures/hinge.fbx text eol=lf

@@ -1,0 +1,28 @@
+import "../main.stasis";
+import "../generated/motion3d.stasis";
+import "../generated/march.stasis";
+import "../generated/wave.stasis";
+import "/.stasis_cache/toolchain/src/stdlib/math.stasis";
+import "/.stasis_cache/toolchain/src/stdlib/rig3d.stasis";
+
+test `in place motion removes travel and preserves hip bounce`(): bool {
+    march_sample(current, 15, false);
+    return math_abs(current.bones[0].tz) < 0.001 && math_abs(current.bones[0].ty - 0.794) < 0.001 && math_abs(current.bones[1].ty - 0.13) < 0.001;
+}
+
+test `loop and clamp select exact frames`(): bool {
+    return motion_tick(-1, 60, true) == 59 && motion_tick(60, 60, true) == 0 && motion_tick(63, 60, false) == 60 && motion_tick(-1, 60, false) == 0;
+}
+
+test `crossfade rotates the waving arm and rejects another skeleton`(): bool {
+    if (!march_bind(skeleton, actors)) {
+        return false;
+    }
+    march_sample(current, 0, true);
+    wave_sample(other, 0, true);
+    if (!current.blend_motion(other, 12, 24) || !current.apply_motion(skeleton.joints, skeleton.count)) {
+        return false;
+    }
+    other.skeleton = -1;
+    return math_abs(skeleton.joints[5].roll - 47.5) < 0.15 && !current.blend_motion(other, 1, 2);
+}
